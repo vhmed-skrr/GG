@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exploring Egypt's Civilizations - A digital journey through history.">
+    <title>Egyptian Heritage | Exploring Civilizations</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@300;400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Netlify Identity Widget (for CMS authentication) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-pyramid"></i> <span data-i18n="site_title">Egyptian Heritage</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                <li><a href="periods.html" data-i18n="nav_periods">Historical Eras</a></li>
+                <li><a href="types.html" data-i18n="nav_sites">Sites</a></li>
+                <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="search-container">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <input type="text" class="search-input" placeholder="Search..."
+                        data-i18n-placeholder="search_placeholder">
+                </div>
+                <!-- Admin Login Button -->
+                <button id="admin-login-btn" class="icon-btn" title="Admin Login" style="display: none;">
+                    <i class="fa-solid fa-user-shield"></i>
+                </button>
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <button id="lang-toggle" class="lang-btn"><span class="lang-text">عربي</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <h1 data-i18n="hero_title" class="fade-in">Exploring Egypt's Civilizations Through Time</h1>
+            <p data-i18n="hero_sub" class="fade-in delay-1">A comprehensive digital archive of Egypt's historical eras
+                and archaeological landmarks.</p>
+            <div class="hero-buttons fade-in delay-2">
+                <a href="#eras" class="btn btn-primary" data-i18n="btn_start_journey">Start the Journey</a>
+                <a href="#map" class="btn btn-secondary" data-i18n="btn_map">Interactive Map</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="section bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="welcome_title">Welcome to Egyptian Heritage</h2>
+                <div class="separator"></div>
+                <p data-i18n="welcome_desc" style="max-width: 800px; margin: 0 auto; font-size: 1.05rem;">Your gateway
+                    to exploring thousands of years of Egyptian civilization through comprehensive documentation,
+                    scholarly research, and interactive digital experiences.</p>
+            </div>
+            <div class="grid-3" style="margin-top: 3rem;">
+                <div class="card">
+                    <div class="card-content text-center">
+                        <i class="fa-solid fa-clock-rotate-left"
+                            style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                        <h3 data-i18n="welcome_feature1_title">6000+ Years</h3>
+                        <p data-i18n="welcome_feature1_desc">From prehistoric settlements to modern Egypt, explore the
+                            complete timeline of Egyptian civilization.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content text-center">
+                        <i class="fa-solid fa-landmark"
+                            style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                        <h3 data-i18n="welcome_feature2_title">Archaeological Sites</h3>
+                        <p data-i18n="welcome_feature2_desc">Detailed documentation of temples, tombs, cities, and
+                            monuments across all historical periods.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content text-center">
+                        <i class="fa-solid fa-graduation-cap"
+                            style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                        <h3 data-i18n="welcome_feature3_title">Academic Resources</h3>
+                        <p data-i18n="welcome_feature3_desc">Research papers, educational articles, and verified
+                            historical sources for students and scholars.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eras Section (Grid Restored) -->
+    <section id="eras" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="eras_title">Journey Through Historical Eras</h2>
+                <div class="separator"></div>
+                <p data-i18n="eras_desc">Explore the distinct epochs that shaped the nation's history.</p>
+            </div>
+            <div class="grid-3" id="eras-grid">
+                <!-- Dynamic Content -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Sites Section -->
+    <section id="sites" class="section bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="sites_title">Featured Archaeological Sites</h2>
+                <div class="separator"></div>
+            </div>
+            <div class="grid-3" id="sites-grid">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="map_title">Explore Egypt's Heritage Map</h2>
+            </div>
+            <div class="egypt-map-container" style="max-width: 900px; margin: 2rem auto; position: relative;">
+                <!-- Geographically Accurate Egypt Map -->
+                <svg viewBox="0 0 300 700" xmlns="http://www.w3.org/2000/svg"
+                    style="width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));">
+                    <!-- Egypt Outline (More Accurate Proportions) -->
+                    <!-- North: Mediterranean coast -->
+                    <!-- South: Sudan border at Aswan/Abu Simbel -->
+                    <!-- East: Red Sea, West: Libya border -->
+                    <path
+                        d="M 80 30 L 220 30 L 240 50 L 250 80 L 255 120 L 260 180 L 265 250 L 268 320 L 270 400 L 268 480 L 265 550 L 260 620 L 250 670 L 230 690 L 200 695 L 170 690 L 150 670 L 140 620 L 135 550 L 132 480 L 130 400 L 128 320 L 125 250 L 122 180 L 120 120 L 115 80 L 105 50 Z"
+                        fill="var(--color-bg-alt)" stroke="var(--color-primary)" stroke-width="2.5" opacity="0.85" />
+
+                    <!-- Nile River (More Accurate Path) -->
+                    <!-- Flows from south (Abu Simbel) to north (Mediterranean) -->
+                    <path
+                        d="M 240 680 Q 235 600, 232 520 Q 230 440, 228 360 Q 225 280, 220 200 Q 215 120, 200 60 Q 190 40, 180 30"
+                        stroke="#4A90E2" stroke-width="4" fill="none" opacity="0.7" stroke-linecap="round" />
+
+                    <!-- Delta Region (Nile splits) -->
+                    <path d="M 180 30 Q 150 35, 130 40" stroke="#4A90E2" stroke-width="3" fill="none" opacity="0.6" />
+                    <path d="M 180 30 Q 210 35, 230 40" stroke="#4A90E2" stroke-width="3" fill="none" opacity="0.6" />
+
+                    <!-- Archaeological Site Markers (Geographically Accurate) -->
+
+                    <!-- 1. Alexandria (31.2°N, 29.9°E) - North Coast -->
+                    <g class="map-marker" data-site="Alexandria" data-era="Greco-Roman" data-coords="31.2°N, 29.9°E"
+                        style="cursor: pointer;">
+                        <circle cx="130" cy="40" r="9" fill="var(--color-primary)" stroke="#fff" stroke-width="2.5"
+                            opacity="0.95" />
+                        <circle cx="130" cy="40" r="14" fill="none" stroke="var(--color-primary)" stroke-width="1"
+                            opacity="0.3" />
+                        <text x="130" y="25" text-anchor="middle" fill="var(--color-text)" font-size="13"
+                            font-weight="700" font-family="var(--font-head)">Alexandria</text>
+                        <text x="130" y="60" text-anchor="middle" fill="var(--color-text-light)"
+                            font-size="9">Greco-Roman</text>
+                    </g>
+
+                    <!-- 2. Giza Pyramids (29.9°N, 31.1°E) - Cairo Area -->
+                    <g class="map-marker" data-site="Pyramids of Giza" data-era="Ancient Egyptian"
+                        data-coords="29.9°N, 31.1°E" style="cursor: pointer;">
+                        <circle cx="195" cy="95" r="11" fill="var(--color-primary)" stroke="#fff" stroke-width="2.5"
+                            opacity="0.95" />
+                        <circle cx="195" cy="95" r="16" fill="none" stroke="var(--color-primary)" stroke-width="1"
+                            opacity="0.3" />
+                        <text x="195" y="78" text-anchor="middle" fill="var(--color-text)" font-size="14"
+                            font-weight="700" font-family="var(--font-head)">Giza</text>
+                        <text x="195" y="117" text-anchor="middle" fill="var(--color-text-light)"
+                            font-size="9">Pyramids</text>
+                    </g>
+
+                    <!-- 3. Saqqara (29.8°N, 31.2°E) - South of Cairo -->
+                    <g class="map-marker" data-site="Saqqara" data-era="Ancient Egyptian" data-coords="29.8°N, 31.2°E"
+                        style="cursor: pointer;">
+                        <circle cx="200" cy="105" r="8" fill="var(--color-primary)" stroke="#fff" stroke-width="2.5"
+                            opacity="0.95" />
+                        <text x="235" cy="110" fill="var(--color-text)" font-size="12" font-weight="600">Saqqara</text>
+                    </g>
+
+                    <!-- 4. Memphis (29.8°N, 31.3°E) - Ancient Capital -->
+                    <g class="map-marker" data-site="Memphis" data-era="Ancient Egyptian" data-coords="29.8°N, 31.3°E"
+                        style="cursor: pointer;">
+                        <circle cx="202" cy="110" r="7" fill="var(--color-primary)" stroke="#fff" stroke-width="2"
+                            opacity="0.9" />
+                        <text x="235" cy="115" fill="var(--color-text-light)" font-size="10">Memphis</text>
+                    </g>
+
+                    <!-- 5. Karnak Temple (25.7°N, 32.7°E) - Luxor East Bank -->
+                    <g class="map-marker" data-site="Karnak Temple" data-era="Ancient Egyptian"
+                        data-coords="25.7°N, 32.7°E" style="cursor: pointer;">
+                        <circle cx="228" cy="380" r="10" fill="var(--color-primary)" stroke="#fff" stroke-width="2.5"
+                            opacity="0.95" />
+                        <circle cx="228" cy="380" r="15" fill="none" stroke="var(--color-primary)" stroke-width="1"
+                            opacity="0.3" />
+                        <text x="228" y="365" text-anchor="middle" fill="var(--color-text)" font-size="14"
+                            font-weight="700" font-family="var(--font-head)">Luxor</text>
+                        <text x="228" y="402" text-anchor="middle" fill="var(--color-text-light)" font-size="9">Karnak &
+                            Valley</text>
+                    </g>
+
+                    <!-- 6. Valley of the Kings (25.7°N, 32.6°E) - Luxor West Bank -->
+                    <g class="map-marker" data-site="Valley of the Kings" data-era="Ancient Egyptian"
+                        data-coords="25.7°N, 32.6°E" style="cursor: pointer;">
+                        <circle cx="218" cy="382" r="7" fill="var(--color-primary)" stroke="#fff" stroke-width="2"
+                            opacity="0.9" />
+                    </g>
+
+                    <!-- 7. Aswan (24.1°N, 32.9°E) - South -->
+                    <g class="map-marker" data-site="Aswan" data-era="Ancient Egyptian" data-coords="24.1°N, 32.9°E"
+                        style="cursor: pointer;">
+                        <circle cx="235" cy="520" r="9" fill="var(--color-primary)" stroke="#fff" stroke-width="2.5"
+                            opacity="0.95" />
+                        <circle cx="235" cy="520" r="14" fill="none" stroke="var(--color-primary)" stroke-width="1"
+                            opacity="0.3" />
+                        <text x="235" y="505" text-anchor="middle" fill="var(--color-text)" font-size="13"
+                            font-weight="700" font-family="var(--font-head)">Aswan</text>
+                        <text x="235" y="540" text-anchor="middle" fill="var(--color-text-light)" font-size="9">Philae
+                            Temple</text>
+                    </g>
+
+                    <!-- 8. Abu Simbel (22.3°N, 31.6°E) - Far South -->
+                    <g class="map-marker" data-site="Abu Simbel" data-era="Ancient Egyptian"
+                        data-coords="22.3°N, 31.6°E" style="cursor: pointer;">
+                        <circle cx="240" cy="665" r="9" fill="var(--color-primary)" stroke="#fff" stroke-width="2.5"
+                            opacity="0.95" />
+                        <circle cx="240" cy="665" r="14" fill="none" stroke="var(--color-primary)" stroke-width="1"
+                            opacity="0.3" />
+                        <text x="240" y="650" text-anchor="middle" fill="var(--color-text)" font-size="13"
+                            font-weight="700" font-family="var(--font-head)">Abu Simbel</text>
+                        <text x="240" cy="685" text-anchor="middle" fill="var(--color-text-light)" font-size="9">Ramses
+                            II</text>
+                    </g>
+
+                    <!-- Geographic Labels -->
+                    <text x="150" y="20" text-anchor="middle" fill="var(--color-text-light)" font-size="11"
+                        font-style="italic" opacity="0.7">Mediterranean Sea</text>
+                    <text x="270" y="350" fill="var(--color-text-light)" font-size="10" font-style="italic"
+                        opacity="0.6" transform="rotate(90 270 350)">Red Sea</text>
+                    <text x="240" y="700" text-anchor="middle" fill="var(--color-text-light)" font-size="10"
+                        font-style="italic" opacity="0.7">Sudan</text>
+                </svg>
+
+                <!-- Enhanced Map Legend -->
+                <div
+                    style="text-align: center; margin-top: 2.5rem; padding: 2rem; background: var(--color-bg-alt); border-radius: 12px; border: 1px solid var(--color-border);">
+                    <h4 style="margin: 0 0 1.5rem 0; color: var(--color-text); font-size: 1.1rem;">Map Legend</h4>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div
+                                style="width: 14px; height: 14px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0;">
+                            </div>
+                            <span style="font-size: 0.95rem; color: var(--color-text-light);">Major Archaeological
+                                Sites</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div
+                                style="width: 30px; height: 4px; background: #4A90E2; border-radius: 2px; flex-shrink: 0;">
+                            </div>
+                            <span style="font-size: 0.95rem; color: var(--color-text-light);">Nile River</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div
+                                style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--color-primary); background: transparent; flex-shrink: 0;">
+                            </div>
+                            <span style="font-size: 0.95rem; color: var(--color-text-light);">Site Influence Area</span>
+                        </div>
+                    </div>
+                    <p
+                        style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-light); font-style: italic;">
+                        Hover over markers to see site details • Coordinates are geographically accurate
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles" class="section bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="articles_title">Articles & Insights</h2>
+            </div>
+            <div class="grid-3" id="articles-grid">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Community CTA (New Blue Section) -->
+    <section id="community" class="community-section">
+        <div class="container community-content">
+            <h2 data-i18n="community_title">Join Our Academic Community</h2>
+            <p data-i18n="community_desc">Contribute to the preservation and study of Egypt's cultural heritage. Connect
+                with researchers, archaeologists, and enthusiasts worldwide.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-community" data-i18n="btn_join">Get Involved</button>
+                <button class="btn btn-outline" data-i18n="btn_learn_more">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-grid">
+                <!-- Column 1: About -->
+                <div class="footer-col">
+                    <span class="footer-logo"><i class="fa-solid fa-pyramid"></i> <span data-i18n="site_title">Egyptian
+                            Heritage</span></span>
+                    <p data-i18n="footer_desc">A digital museum dedicated to the documentation and preservation of
+                        Egyptian history.</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h4 data-i18n="footer_explore">Explore</h4>
+                    <ul>
+                        <li><a href="periods.html" data-i18n="nav_periods">Historical Eras</a></li>
+                        <li><a href="types.html" data-i18n="footer_site_types">Site Types</a></li>
+                        <li><a href="#map" data-i18n="nav_map">Heritage Map</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Resources -->
+                <div class="footer-col">
+                    <h4 data-i18n="footer_resources">Resources</h4>
+                    <ul>
+                        <li><a href="#" data-i18n="footer_research">Research Papers</a></li>
+                        <li><a href="#" data-i18n="footer_bibliography">Bibliography</a></li>
+                        <li><a href="#" data-i18n="footer_guides">Study Guides</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Connect -->
+                <div class="footer-col">
+                    <h4 data-i18n="footer_connect">Connect</h4>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span data-i18n="site_title">Egyptian Heritage</span>. <span
+                        data-i18n="footer_rights">All rights reserved.</span></p>
+                <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Netlify Identity: Admin Login Button
+        const adminBtn = document.getElementById('admin-login-btn');
+
+        if (window.netlifyIdentity) {
+            // Show login button
+            adminBtn.style.display = 'block';
+
+            // Check if user is logged in
+            window.netlifyIdentity.on("init", user => {
+                if (user) {
+                    // User is logged in - show user icon and change to logout
+                    adminBtn.innerHTML = '<i class="fa-solid fa-user-check"></i>';
+                    adminBtn.title = 'Go to Admin / Logout';
+                } else {
+                    // User is not logged in
+                    adminBtn.innerHTML = '<i class="fa-solid fa-user-shield"></i>';
+                    adminBtn.title = 'Admin Login';
+                }
+            });
+
+            // Login button click handler
+            adminBtn.addEventListener('click', () => {
+                const user = window.netlifyIdentity.currentUser();
+                if (user) {
+                    // User is logged in - go to admin or show menu
+                    if (confirm('تريد الذهاب إلى لوحة التحكم أم تسجيل الخروج؟\n\nOK = لوحة التحكم (Admin)\nCancel = تسجيل الخروج (Logout)')) {
+                        window.location.href = '/admin/';
+                    } else {
+                        window.netlifyIdentity.logout();
+                    }
+                } else {
+                    // User not logged in - open login modal
+                    window.netlifyIdentity.open();
+                }
+            });
+
+            // After login, redirect to admin
+            window.netlifyIdentity.on("login", () => {
+                adminBtn.innerHTML = '<i class="fa-solid fa-user-check"></i>';
+                adminBtn.title = 'Go to Admin / Logout';
+                document.location.href = "/admin/";
+            });
+
+            // After logout, update button
+            window.netlifyIdentity.on("logout", () => {
+                adminBtn.innerHTML = '<i class="fa-solid fa-user-shield"></i>';
+                adminBtn.title = 'Admin Login';
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Egyptian Heritage</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@300;400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-pyramid"></i> <span data-i18n="site_title">Egyptian Heritage</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                <li><a href="periods.html" data-i18n="nav_periods">Historical Eras</a></li>
+                <li><a href="types.html" data-i18n="nav_sites">Sites</a></li>
+                <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <div class="search-container">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <input type="text" class="search-input" placeholder="Search..."
+                        data-i18n-placeholder="search_placeholder">
+                </div>
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <button id="lang-toggle" class="lang-btn"><span class="lang-text">عربي</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header"
+        style="background: linear-gradient(135deg, rgba(26,44,66,0.9), rgba(212,140,46,0.4)), url('images/hero_bg.jpg') center/cover; padding: 8rem 0 5rem;">
+        <div class="container text-center">
+            <h1 data-i18n="contact_title" style="color: #FFF;">Get In Touch</h1>
+            <div class="separator"></div>
+            <p data-i18n="contact_subtitle" style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">We'd love to hear
+                from you</p>
+        </div>
+    </header>
+
+    <!-- Contact Form Section -->
+    <section class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="card" style="padding: 3rem;">
+                    <h2 data-i18n="contact_form_title" style="text-align: center; margin-bottom: 2rem;">Send Us a
+                        Message</h2>
+                    <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div>
+                            <label for="name" data-i18n="contact_name"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Name</label>
+                            <input type="text" id="name" name="name" required
+                                style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); color: var(--color-text); font-family: inherit;">
+                        </div>
+                        <div>
+                            <label for="email" data-i18n="contact_email"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                            <input type="email" id="email" name="email" required
+                                style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); color: var(--color-text); font-family: inherit;">
+                        </div>
+                        <div>
+                            <label for="subject" data-i18n="contact_subject"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Subject</label>
+                            <input type="text" id="subject" name="subject" required
+                                style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); color: var(--color-text); font-family: inherit;">
+                        </div>
+                        <div>
+                            <label for="message" data-i18n="contact_message"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Message</label>
+                            <textarea id="message" name="message" rows="6" required
+                                style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); color: var(--color-text); font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-i18n="contact_submit"
+                            style="align-self: center; padding: 14px 40px;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternative Contact Methods -->
+    <section class="section bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="contact_alt_title">Other Ways to Reach Us</h2>
+                <div class="separator"></div>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-content text-center">
+                        <i class="fa-solid fa-envelope"
+                            style="font-size: 3rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                        <h3 data-i18n="contact_email_title">Email</h3>
+                        <p style="color: var(--color-text-light);">info@egyptianheritage.org</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content text-center">
+                        <i class="fa-solid fa-map-marker-alt"
+                            style="font-size: 3rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                        <h3 data-i18n="contact_location_title">Location</h3>
+                        <p data-i18n="contact_location_text" style="color: var(--color-text-light);">Cairo, Egypt</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content text-center">
+                        <i class="fa-solid fa-share-nodes"
+                            style="font-size: 3rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+                        <h3 data-i18n="contact_social_title">Social Media</h3>
+                        <div class="footer-socials" style="justify-content: center; margin-top: 1rem;">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo"><i class="fa-solid fa-pyramid"></i> <span data-i18n="site_title">Egyptian
+                            Heritage</span></span>
+                    <p data-i18n="footer_desc">A digital museum dedicated to the documentation and preservation of
+                        Egyptian history.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_explore">Explore</h4>
+                    <ul>
+                        <li><a href="periods.html" data-i18n="nav_periods">Historical Eras</a></li>
+                        <li><a href="types.html" data-i18n="footer_site_types">Site Types</a></li>
+                        <li><a href="index.html#map" data-i18n="nav_map">Heritage Map</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_resources">Resources</h4>
+                    <ul>
+                        <li><a href="#" data-i18n="footer_research">Research Papers</a></li>
+                        <li><a href="#" data-i18n="footer_bibliography">Bibliography</a></li>
+                        <li><a href="#" data-i18n="footer_guides">Study Guides</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_connect">Connect</h4>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span data-i18n="site_title">Egyptian Heritage</span>. <span
+                        data-i18n="footer_rights">All rights reserved.</span></p>
+                <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Simple form submission handler (placeholder)
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your message! This is a demo form. In production, this would send your message to our team.');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

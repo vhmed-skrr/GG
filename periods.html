@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Periods | Egyptian Heritage Catalog</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Kufi+Arabic:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scroll"></i> <span data-i18n="site_title">Egyptian Heritage Catalog</span>
+            </a>
+            <div class="nav-controls">
+                <div class="search-container">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <input type="text" class="search-input" placeholder="Search heritage..."
+                        data-i18n-placeholder="search_placeholder">
+                </div>
+                <!-- Home Button -->
+                <a href="index.html" class="icon-btn" aria-label="Home"><i class="fa-solid fa-house"></i></a>
+
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-sun_o"></i>
+                </button>
+                <button id="lang-toggle" class="lang-btn" aria-label="Switch Language">
+                    <span class="lang-text">عربي</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container text-center">
+            <h1 data-i18n="eras_title">Historical Periods</h1>
+            <div class="separator"></div>
+            <p data-i18n="eras_subtitle">A curated timeline of civilizations</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="periods-page" class="section">
+        <div class="container">
+            <div class="timeline-accordion" id="accordion-container">
+                <!-- Dynamic Accordion Items -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo"><i class="fa-solid fa-pyramid"></i> <span data-i18n="site_title">Egyptian
+                            Heritage</span></span>
+                    <p data-i18n="footer_desc">A digital museum dedicated to the documentation and preservation of
+                        Egyptian history.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_explore">Explore</h4>
+                    <ul>
+                        <li><a href="periods.html" data-i18n="nav_periods">Historical Eras</a></li>
+                        <li><a href="types.html" data-i18n="footer_site_types">Site Types</a></li>
+                        <li><a href="index.html#map" data-i18n="nav_map">Heritage Map</a></li>
+                        <li><a href="index.html#articles" data-i18n="nav_articles">Articles</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_resources">Resources</h4>
+                    <ul>
+                        <li><a href="#" data-i18n="footer_research">Research Papers</a></li>
+                        <li><a href="#" data-i18n="footer_bibliography">Bibliography</a></li>
+                        <li><a href="#" data-i18n="footer_guides">Study Guides</a></li>
+                        <li><a href="#" data-i18n="footer_about">About Project</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_connect">Connect</h4>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span data-i18n="site_title">Egyptian Heritage</span>. <span
+                        data-i18n="footer_rights">All rights reserved.</span></p>
+                <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
